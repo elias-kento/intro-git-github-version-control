@@ -224,10 +224,9 @@ index 07c36fa..3cbd0b8 100644
 
 Os valores `07c36fa` e `3cbd0b8` são identificadores abreviados (hash) das versões do conteúdo do arquivo:
 
-- `07c36fa`: conteúdo anterior;
-- `3cbd0b8`: conteúdo posterior.
-
-O número `100644` representa o modo do arquivo. Nesse caso, indica que se trata de um arquivo comum e não executável.
+- `07c36fa`: é o hash do **conteúdo do arquivo** `css/app.css` antes do commit (como ele estava no commit anterior).
+- `3cbd0b8`: é o hash do **conteúdo do arquivo** `css/app.css` depois do commit.
+- `100644`: é o modo/permissão do arquivo (arquivo normal, não executável).
 
 #### C) Arquivo anterior e arquivo posterior
 
