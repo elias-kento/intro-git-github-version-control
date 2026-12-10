@@ -215,7 +215,7 @@ git log --stat
 
 ![Exemplo de patch exibido por `git log -p`](https://github.com/user-attachments/assets/40a933aa-6044-476f-a774-2cae71cbd162)
 
-> #### Entendendo a saída do comando `git log -p`
+#### Entendendo a saída do comando `git log -p`
 
 O comando `git log -p` mostra o histórico de commits do repositório e o **patch** associado a cada um deles. Um patch apresenta as diferenças entre a versão anterior e a nova versão dos arquivos modificados pelo commit.
 
@@ -303,7 +303,7 @@ Como as linhas de contexto existem nas duas versões, elas recebem simultaneamen
 - uma numeração amarela, referente à versão anterior;
 - uma numeração verde, referente à nova versão.
 
-Neste exemplo, nenhuma linha foi removida. Foram apenas adicionadas cinco linhas. Por isso, o trecho passou de 6 linhas na versão anterior para 11 linhas na nova versão: 11 = 6 + 5
+Neste exemplo, nenhuma linha foi removida. Foram apenas adicionadas cinco linhas. Por isso, o trecho passou de 6 linhas na versão anterior para 11 linhas na nova versão (`11 = 6 + 5`).
 
 #### Resumo dos sinais do patch
 
@@ -317,7 +317,8 @@ Neste exemplo, nenhuma linha foi removida. Foram apenas adicionadas cinco linhas
 | `@@` | Delimitação do cabeçalho do trecho alterado |
 
 #### Teclas de atalho
-> O Git utiliza um programa chamado `less` como **paginador** (*pager*). O `less` permite navegar pelo conteúdo utilizando o teclado, avançando ou retornando linhas e páginas, além de possibilitar a pesquisa de textos. Enquanto o paginador estiver aberto, o terminal não estará travado: basta pressionar `q` para encerrá-lo e retornar ao prompt de comandos.
+
+O Git utiliza um programa chamado `less` como **paginador** (*pager*) para exibir saídas longas. Enquanto ele estiver aberto, use as teclas abaixo para navegar. Pressione `q` para fechar o paginador e voltar ao prompt.
 
 Principais teclas de navegação do `less`:
 
