@@ -113,16 +113,17 @@ git config --list
 
 ## 2. Trabalhando com um Repositório Local
 
-O Git acompanha as mudanças no seu código-fonte, permite o versionamento e suporta o desenvolvimento não linear através de milhares de ramificações paralelas sem a necessidade de internet.
+O Git é um sistema distribuído de controle de versão. Ele registra o histórico de alterações de um projeto e permite trabalhar com branches. Muitas operações locais, como consultar o histórico e criar commits, funcionam sem internet. A internet é necessária para trocar dados com um repositório remoto, como um repositório hospedado no GitHub.
 
 ### 2.1. Inicializando um Repositório Git Local
 
 1. Em sua máquina local, crie uma nova pasta vazia.
 2. Clique com o botão direito dentro da pasta e selecione **Git Bash Here** nas opções.
 
-![open](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/a3a8fb58-8a6c-4df0-8a44-b1dc96a20909)
+![Menu de contexto do Windows com a opção Git Bash Here](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/a3a8fb58-8a6c-4df0-8a44-b1dc96a20909)
 
 ## 3. Criar um novo repositório na linha de comando
+
 ```bash
 # Criar o arquivo README.md com cabeçalho "# Teste"
 echo "# Teste" >> README.md
@@ -145,14 +146,17 @@ git remote add origin https://github.com/elias-kento/teste.git
 # Envia as mudanças do repositório local para o repositório remoto "origin" na branch "main"
 git push -u origin main
 ```
+
 > :warning: **Observação:** Caso o comando `git init` seja executado em um diretório que já é um repositório Git, o repositório será **reinicializado**. Os arquivos, commits e o histórico existente são preservados. Na prática, raramente é necessário reinicializar manualmente um repositório. Isso pode ocorrer, por exemplo, em scripts automatizados ou para recriar alguns arquivos internos do Git.
 
 ### 3.1. Listar os remotes criados e validar sua URL
+
 ```bash
 git remote
 git remote get-url origin
 ```
-![remote](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/80ad1795-b51d-4d05-aff3-83c9b901af06)
+
+![Saída dos comandos `git remote` e `git remote get-url origin`](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/80ad1795-b51d-4d05-aff3-83c9b901af06)
 
 ## 4. Comandos básicos do Git
 ![basico](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/1c5ff94b-0623-4047-aecd-9792eab3240b)
