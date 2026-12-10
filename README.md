@@ -1,14 +1,15 @@
 # Git e GitHub: Primeiros Passos
-Tutorial de uso do Git e GitHub.
+
+Tutorial introdutório sobre Git, GitHub e controle de versão.
 
 ## Índice
 
 - [1. Configurando o Git](#1-configurando-o-git)
   - [1.1. Verificar a versão do Git instalada](#11-verificar-a-versão-do-git-instalada)
-  - [1.2. Configure seu perfil do Git](#12-configure-seu-perfil-do-git)
-  - [1.3. Configure a cor de saída da interface do usuário](#13-configure-a-cor-de-saída-da-interface-do-usuário)
-  - [1.4. Configure o Code Editor](#14-configure-o-code-editor)
-  - [1.5. Reveja todas as opções de configuração](#15-reveja-todas-as-opções-de-configuração)
+  - [1.2. Configurar seu perfil no Git](#12-configure-seu-perfil-do-git)
+  - [1.3. Configurar as cores de saída do Git](#13-configure-a-cor-de-saída-da-interface-do-usuário)
+  - [1.4. Configurar o editor de texto](#14-configure-o-code-editor)
+  - [1.5. Consultar as opções de configuração](#15-reveja-todas-as-opções-de-configuração)
 - [2. Trabalhando com um Repositório Local](#2-trabalhando-com-um-repositório-local)
   - [2.1. Inicializando um Repositório Git Local](#21-inicializando-um-repositório-git-local)
 - [3. Criar um novo repositório na linha de comando](#3-criar-um-novo-repositório-na-linha-de-comando)
@@ -45,10 +46,12 @@ Tutorial de uso do Git e GitHub.
 ## 1. Configurando o Git
 
 ### 1.1. Verificar a versão do Git instalada
+
 ```bash
 git --version
 ```
-![version](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/4d425bfe-d882-4ce0-bbdc-25502103c251)
+
+![Saída de `git --version` no terminal](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/4d425bfe-d882-4ce0-bbdc-25502103c251)
 
 **Atualização do Git:** no Windows, usando o Git Bash, execute:
 
@@ -63,37 +66,41 @@ sudo apt update
 sudo apt install git
 ```
 
-### 1.2. Configure seu perfil do Git
+### 1.2. Configurar seu perfil no Git
+
 ```bash
 # Configura o Git com seu nome
 git config --global user.name "<Your-Full-Name>"
 ```
+
 ```bash
 # Exemplo
 git config --global user.name "Robert Oppenheimer"
 ```
+
 ```bash
 # Configura o Git com seu e-mail
 git config --global user.email "<your-email-address>"
 ```
+
 ```bash
 # Exemplo
 git config --global user.email "robert@oppenheimer.com"
 ```
 
-### 1.3. Configure a cor de saída da interface do usuário
+### 1.3. Configurar as cores de saída do Git
 ```bash
 # Garante que a saída do Git esteja colorida
 git config --global color.ui auto
 ```
 
-### 1.4. Configure o Code Editor
+### 1.4. Configurar o editor de texto
 ```bash
 # Associar o VSCode com o Git
 git config --global core.editor "code --wait"
 ```
 
-### 1.5. Reveja todas as opções de configuração
+### 1.5. Consultar as opções de configuração
 ```bash
 # Lista todas as propriedades de configuração
 git config --list
