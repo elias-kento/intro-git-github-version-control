@@ -496,7 +496,7 @@ No comando abaixo, a ordem dos commits determina o sentido da comparação:
 git diff <commit-1> <commit-2>
 ```
 
-O `<commit-1>` é utilizado como versão inicial, enquanto o `<commit-2>` é utilizado como versão final. Portanto, a saída mostra as alterações necessárias para transformar o conteúdo do primeiro commit no conteúdo do segundo:
+O `<commit-1>` é utilizado como versão inicial, enquanto o `<commit-2>` é utilizado como versão final. Portanto, a saída mostra as alterações necessárias para transformar o conteúdo do primeiro commit (`<commit-1>`) no conteúdo do segundo (`<commit-2>`):
 ```text
 commit-1 → commit-2
 ```
