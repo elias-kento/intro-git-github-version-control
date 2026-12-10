@@ -384,7 +384,7 @@ Também é possível adicionar vários arquivos de uma só vez:
 git add arquivo1.txt arquivo2.txt
 ```
 
-O ponto (`.`) representa o diretório atual. Dessa forma, o comando abaixo adiciona à Staging Area todas as alterações do diretório atual e de seus subdiretórios:
+O ponto (`.`) representa o diretório atual. Dessa forma, o comando abaixo **adiciona à Staging Area todas as alterações do diretório atual e de seus subdiretórios**:
 
 ```bash
 git add .
