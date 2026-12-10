@@ -159,22 +159,28 @@ git remote get-url origin
 ![Saída dos comandos `git remote` e `git remote get-url origin`](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/80ad1795-b51d-4d05-aff3-83c9b901af06)
 
 ## 4. Comandos básicos do Git
-![basico](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/1c5ff94b-0623-4047-aecd-9792eab3240b)
+![Resumo visual dos comandos básicos apresentados nesta seção](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/1c5ff94b-0623-4047-aecd-9792eab3240b)
 
-### 4.1. start .
-No Windows, abre no Explorador de Arquivos a pasta atual do terminal.
+### 4.1. `start .`
 
-![start](https://github.com/user-attachments/assets/ddd88370-6b53-4b04-8f1b-f8be0db5fc25)
+No Git Bash para Windows, `start .` abre a pasta atual no Explorador de Arquivos.
+
+![Pasta atual aberta no Explorador de Arquivos pelo comando `start .`](https://github.com/user-attachments/assets/ddd88370-6b53-4b04-8f1b-f8be0db5fc25)
 
 ### 4.2. git status
+
 Este comando mostra o **estado atual** do seu repositório Git, incluindo arquivos modificados, arquivos prontos para serem commitados e outras informações relevantes.
+
 ```bash
 git status
 ```
-![status](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/90bab51a-8b7a-497c-91b5-8b1527633c90)
+
+![Exemplo da saída de `git status`](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/90bab51a-8b7a-497c-91b5-8b1527633c90)
 
 ### 4.3. git log
+
 O comando `git log` é utilizado para **exibir o histórico de commits** de um repositório. Ele fornece uma lista dos commits anteriores, mostrando informações como o hash do commit, autor, data, e a mensagem do commit.
+
 ```bash
 # Mostra o histórico de commits de forma padrão
 git log
@@ -192,27 +198,28 @@ git log --author="<nome-ou-email>"
 # e a quantidade de linhas adicionadas e removidas
 git log --stat
 ```
-![log](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/a1fd2783-3a9b-4b2d-b40d-aff2f8f4b6b3)
+
+![Exemplo da saída do comando `git log`](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/a1fd2783-3a9b-4b2d-b40d-aff2f8f4b6b3)
 
 > :warning: `git log`: Ideal para revisar o histórico de commits, entender a sequência de mudanças ao longo do tempo e buscar commits específicos com base em critérios como autor, data, ou mensagens de commit. É uma ferramenta de navegação no histórico do repositório.
 
 - Comparação entre `git log` e `git log --oneline`:
 
-![oneline](https://github.com/user-attachments/assets/b68b837d-28c6-4c7c-b4b8-608d39491aad)
+![Comparação entre as saídas de `git log` e `git log --oneline`](https://github.com/user-attachments/assets/b68b837d-28c6-4c7c-b4b8-608d39491aad)
 
 - Exemplo de uso do comando `git log --stat`:
 
-![stat](https://github.com/user-attachments/assets/a450d83e-7989-4574-a8a3-29c0fc61f2dd)
+![Exemplo da saída de `git log --stat`](https://github.com/user-attachments/assets/a450d83e-7989-4574-a8a3-29c0fc61f2dd)
 
 - Exemplo de uso do comando `git log -p`:
 
-![patch](https://github.com/user-attachments/assets/40a933aa-6044-476f-a774-2cae71cbd162)
+![Exemplo de patch exibido por `git log -p`](https://github.com/user-attachments/assets/40a933aa-6044-476f-a774-2cae71cbd162)
 
 > #### Entendendo a saída do comando `git log -p`
 
 O comando `git log -p` mostra o histórico de commits do repositório e o **patch** associado a cada um deles. Um patch apresenta as diferenças entre a versão anterior e a nova versão dos arquivos modificados pelo commit.
 
-Na figura, a área delimitada pelo retângulo roxo corresponde ao patch do commit cuja mensagem é: `Center content on page`
+Na figura, a área destacada pelo retângulo roxo corresponde ao patch do commit cuja mensagem é: `Center content on page`
 
 Esse commit modificou o arquivo `css/app.css`.
 
