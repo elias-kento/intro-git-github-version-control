@@ -89,23 +89,27 @@ git config --global user.email "robert@oppenheimer.com"
 ```
 
 ### 1.3. Configurar as cores de saída do Git
+
 ```bash
 # Garante que a saída do Git esteja colorida
 git config --global color.ui auto
 ```
 
 ### 1.4. Configurar o editor de texto
+
 ```bash
 # Associar o VSCode com o Git
 git config --global core.editor "code --wait"
 ```
 
 ### 1.5. Consultar as opções de configuração
+
 ```bash
 # Lista todas as propriedades de configuração
 git config --list
 ```
-![2024-07-21_23-42-01_v05](https://github.com/user-attachments/assets/98e03911-3fd8-44cc-9e8c-f4b9fdd110e0)
+
+![Exemplo da saída de `git config --list`](https://github.com/user-attachments/assets/98e03911-3fd8-44cc-9e8c-f4b9fdd110e0)
 
 ## 2. Trabalhando com um Repositório Local
 
