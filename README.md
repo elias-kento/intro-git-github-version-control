@@ -761,9 +761,9 @@ build/
 **/configuracao.json
 ```
 
-:warning: **Atenção:** o `.gitignore` não afeta arquivos que já estão sendo rastreados pelo Git.
+> :warning: **Atenção:** o `.gitignore` não deixa de rastrear arquivos que já estão no índice. Para parar de rastrear um arquivo sem apagar sua cópia local, remova-o do índice com `git rm --cached <arquivo>`.
 
-:link: Modelos de arquivos `.gitignore` para diferentes linguagens e ferramentas podem ser encontrados no repositório [github/gitignore](https://github.com/github/gitignore).
+Modelos de arquivos `.gitignore` para diferentes linguagens e ferramentas estão disponíveis no repositório [github/gitignore](https://github.com/github/gitignore).
 
 ## 7. Tags
 Uma **tag** é um rótulo utilizado para identificar um commit específico no histórico do repositório. Ela permite identificar pontos importantes do projeto com nomes fáceis de reconhecer, como versões lançadas (`v1.0`, `v1.1` e `v2.0`).
