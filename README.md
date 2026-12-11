@@ -336,7 +336,7 @@ Principais teclas de navegação do `less`:
 
 ### 4.4. git show
 
-O comando `git show` é utilizado para exibir informações detalhadas sobre um objeto do Git, geralmente um commit. Quando executado sem argumentos, ele mostra o commit mais recente:
+O comando `git show` é utilizado para exibir informações detalhadas sobre um objeto do Git, geralmente um commit. Quando executado sem argumentos, ele mostra o **commit mais recente**:
 
 ```bash
 git show
@@ -350,7 +350,7 @@ Por padrão, a saída inclui:
 - a mensagem do commit;
 - o patch com as alterações realizadas.
 
-![Saída do comando git show](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/bc44db11-c09e-47c0-8aa3-ecf4954e9359)
+![Saída do comando `git show`](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/bc44db11-c09e-47c0-8aa3-ecf4954e9359)
 
 Para inspecionar um commit específico, basta informar seu hash:
 
@@ -379,18 +379,20 @@ git show --stat -p <hash-do-commit>
 git show -w <hash-do-commit>
 ```
 
->  :warning: `git show` é especialmente adequado para analisar um único commit. Ele apresenta tanto as informações básicas do commit quanto o conteúdo das alterações realizadas, permitindo uma inspeção detalhada das mudanças.
+>  :warning: `git show` é útil para analisar um único commit. Ele apresenta tanto as informações básicas do commit quanto o conteúdo das alterações realizadas, permitindo uma inspeção detalhada das mudanças.
 
 #### Resumo dos comandos
 
 Os comandos `git status`, `git log` e `git show` permitem observar diferentes aspectos de um repositório Git. Enquanto `git status` apresenta a **situação atual dos arquivos**, `git log` permite **navegar pelo histórico de commits** e `git show` é utilizado principalmente para **inspecionar detalhadamente um commit específico**.
 
 > **Em resumo:**  
+
 > `git status` → presente | `git log` → histórico | `git show` → um commit em detalhe
 
 ![Comandos Git](https://github.com/user-attachments/assets/e476d0c2-1763-46bc-b63a-4c0a881fee56)
 
 ### 4.5. git add
+
 O comando `git add` é utilizado para adicionar à **Staging Area** as alterações realizadas no **Working Directory**, preparando-as para serem incluídas no próximo commit.
 
 Antes de realizar um commit, é necessário indicar ao Git quais alterações deverão fazer parte dele. Esse processo de adicionar alterações à Staging Area é chamado de **staging**. Uma alteração presente na Staging Area é chamada de **staged**.
@@ -437,7 +439,7 @@ Por exemplo:
 git restore --staged new-text-file.txt
 ```
 
-Esse comando desfaz o efeito do `git add` sobre a Staging Area, sem apagar as alterações realizadas no arquivo. As alterações permanecem no **Working Directory**.
+Esse comando desfaz o efeito do `git add` sobre a Staging Area, sem apagar as alterações realizadas no arquivo. As alterações permanecem no diretório de trabalho (*working tree*).
 
 No entanto, se o repositório **ainda não possui nenhum commit**, o Git pode sugerir o comando:
 
@@ -458,13 +460,16 @@ Nesse caso, o arquivo é removido da Staging Area, mas **permanece no Working Di
 ![unstage](https://github.com/user-attachments/assets/f8dc7416-9ecd-40c6-8053-e104df187213)
 
 ### 4.6. git commit
+
 Este comando confirma as mudanças que foram adicionadas ao índice com o `git add`, criando uma nova revisão no histórico do repositório.
+
 ```bash
 git commit -m "message"
 ```
 
 #### 4.6.1. git commit --amend --no-edit
-Este comando é usado para modificar o último commit no seu repositório Git sem alterar sua mensagem de commit. Isso é útil quando você deseja adicionar mais mudanças ao commit mais recente ou corrigir algo que você esqueceu de incluir.
+
+Este comando é usado para modificar o commit atual sem alterar sua mensagem. Isso é útil quando você deseja adicionar mais mudanças ao commit mais recente ou corrigir algo que você esqueceu de incluir.
 
 ```bash
 # Passo 1: Crie e commite o arquivo inicialmente
@@ -483,6 +488,7 @@ git add arquivo1.txt
 # Passo 5: Emende o commit anterior
 git commit --amend --no-edit
 ```
+
 :warning: É uma péssima ideia alterar os commits que foram compartilhados com outro desenvolvedor ou que foram publicados (pushed) em um repositório compartilhado, como o GitHub.
 
 :link: [How to Write a Git Commit Message](https://chris.beams.io/git-commit)
@@ -490,7 +496,9 @@ git commit --amend --no-edit
 :link: [Udacity Git Commit Message Style Guide](https://udacity.github.io/git-styleguide/)
 
 ### 4.7. git diff
+
 O comando `git diff` é utilizado para comparar alterações entre commits, branches, arquivos ou o estado atual do repositório com versões anteriores. Esse comando é essencial para revisar mudanças no código, identificar diferenças e colaborar de maneira eficiente com outros desenvolvedores.
+
 ```bash
 # Mostra as alterações no Working Directory que ainda não foram
 # adicionadas à Staging Area
@@ -520,6 +528,7 @@ git diff <commit-1> <commit-2>
 ```
 
 O `<commit-1>` é utilizado como versão inicial, enquanto o `<commit-2>` é utilizado como versão final. Portanto, a saída mostra as alterações necessárias para transformar o conteúdo do primeiro commit (`<commit-1>`) no conteúdo do segundo (`<commit-2>`):
+
 ```text
 commit-1 → commit-2
 ```
@@ -574,9 +583,10 @@ A diferença é que `git show HEAD` também apresenta informações como o autor
 | `git diff <branch-1> <branch-2>` | Primeiro branch → segundo branch |
 | `git show HEAD` | Informações e alterações do último commit |
 
-
 ### 4.8. git help
+
 O comando `git help` permite acessar a documentação dos comandos do Git.
+
 ```bash
 git help
 ```
@@ -584,6 +594,7 @@ git help
 ![help](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/151b65d6-f140-4c8c-85a6-37c54f720f7d)
 
 Para consultar a ajuda de um comando específico, informe seu nome.
+
 ```bash
 git help commit
 git help merge
@@ -597,12 +608,15 @@ git merge --help
 ```
 
 ### 4.9. git clone
+
 O comando `git clone` é utilizado para criar uma cópia local de um repositório remoto. Ao executar esse comando, o Git baixa todos os arquivos, branches e o histórico de commits do repositório para o seu computador.
+
 ```bash
 git clone <url-do-repositorio>
 ```
 
 Exemplo:
+
 ```bash
 git clone https://github.com/udacity/course-git-blog-project
 ```
@@ -611,43 +625,55 @@ Após executar o comando, uma nova pasta com o nome do repositório será criada
 
 :warning: Antes de utilizar o `git clone`, verifique se o diretório atual do terminal não está dentro de outro repositório Git, evitando criar repositórios aninhados.
 
-Para verificar o diretório atual:
+O comando `pwd` mostra o caminho do diretório atual, mas não indica sozinho se esse diretório está dentro de outro repositório. Para localizar a raiz do repositório Git que contém o diretório atual, use:
+
 ```bash
-pwd
+git rev-parse --show-toplevel
 ```
 
+Se o comando informar uma raiz inesperada, escolha outro diretório antes de clonar. O `git clone` cria uma nova pasta para o repositório clonado.
+
 #### 4.9.1. Evitando repositórios Git aninhados
+
 Antes de utilizar o comando `git clone`, é importante verificar em qual diretório o terminal está localizado. O comando `git clone` cria automaticamente uma nova pasta contendo um repositório Git.
 
 Um erro comum é executar o `git clone` dentro de outro repositório Git já existente, criando um repositório Git dentro de outro.
 
 #### Cenário correto
+
 Você já está em uma pasta comum:
+
 ```text
 meu-repo/
 ```
 
 E executa:
+
 ```bash
 git clone https://github.com/user/app.git
 ```
 
 Resultado:
+
 ```text
 meu-repo/
 └── app/
     └── .git/
 ```
+
 Tudo certo.
 
 #### Cenário errado
+
 Você já está dentro de um repositório Git:
+
 ```text
 meu-repo/
 └── .git/
 ```
 
 E executa:
+
 ```bash
 git clone https://github.com/user/app.git
 ```
@@ -659,17 +685,21 @@ meu-repo/
 └── app/
     └── .git/
 ```
+
 Agora existe um Git dentro de outro Git.
 
 #### 4.9.2. Clonando para um diretório com outro nome
+
 Por padrão, o Git cria uma pasta com o mesmo nome do repositório remoto. Porém, é possível definir manualmente o nome da pasta local adicionando um argumento extra ao comando `git clone`.
 
 Você já está em uma pasta comum:
+
 ```text
 meu-repo/
 ```
 
 E executa:
+
 ```bash
 git clone https://github.com/user/app.git
 ```
@@ -677,6 +707,7 @@ git clone https://github.com/user/app.git
 Nesse exemplo, o repositório será clonado para um diretório chamado `app`.
 
 Resultado:
+
 ```text
 meu-repo/
 └── app/
@@ -684,6 +715,7 @@ meu-repo/
 ```
 
 Mas, se executar:
+
 ```bash
 git clone https://github.com/user/app.git meu_app
 ```
@@ -691,6 +723,7 @@ git clone https://github.com/user/app.git meu_app
 O repositório será clonado para um diretório chamado `meu_app`.
 
 Resultado:
+
 ```text
 meu-repo/
 └── meu_app/
@@ -698,16 +731,18 @@ meu-repo/
 ```
 
 ## 5. Estado dos arquivos
+
 No Git, os arquivos em um repositório podem estar em vários estados possíveis. Esses estados refletem a situação dos arquivos em relação ao repositório, à área de preparo (staging area) e ao diretório de trabalho (working directory). Aqui estão os principais estados possíveis dos arquivos no Git:
 
 - **Untracked (Não Rastreado):** Arquivos que existem no diretório de trabalho, mas não estão sendo rastreados pelo Git.
 - **Unmodified (Não Modificado):** Arquivos que estão sendo rastreados pelo Git e não sofreram alterações desde o último commit. Esses arquivos estão sincronizados com o repositório.
-- **Modified (Modificado):** Arquivos que foram alterados no diretório de trabalho, mas ainda não foram adicionados à área de preparação. Eles estão em um estado de diferença em relação ao último commit.
+- **Modified (Modificado):** Arquivos rastreados que foram alterados no diretório de trabalho, mas ainda não foram adicionados à área de preparação. Eles estão em um estado de diferença em relação ao último commit.
 - **Staged (Preparado ou Indexado):** Arquivos que foram modificados e, em seguida, adicionados à área de preparação usando git add. Esses arquivos estão prontos para serem incluídos no próximo commit.
 
 ![arquivos](https://github.com/elias-kento/intro-git-github-version-control/assets/77618691/5f8a59bd-cfa2-458a-afbc-49ce00da7a07)
 
 ## 6. Ignorar arquivos (.gitignore)
+
 Nem todos os arquivos de um projeto precisam ser armazenados no repositório. O arquivo `.gitignore`, geralmente localizado na raiz do repositório (mesma pasta que contém o diretório oculto `.git`), permite indicar os arquivos e diretórios que não devem ser rastreados pelo Git.
 
 Cada linha do `.gitignore` representa um nome ou padrão a ser ignorado. Por exemplo:
