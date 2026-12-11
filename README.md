@@ -766,11 +766,13 @@ build/
 Modelos de arquivos `.gitignore` para diferentes linguagens e ferramentas estão disponíveis no repositório [github/gitignore](https://github.com/github/gitignore).
 
 ## 7. Tags
+
 Uma **tag** é um rótulo utilizado para identificar um commit específico no histórico do repositório. Ela permite identificar pontos importantes do projeto com nomes fáceis de reconhecer, como versões lançadas (`v1.0`, `v1.1` e `v2.0`).
 
 Diferentemente de um branch, uma tag normalmente permanece apontando para o mesmo commit. Por esse motivo, é adequada para marcar versões estáveis, entregas ou outros marcos do projeto.
 
 ### 7.1. Criando uma Tag Anotada
+
 As **tags anotadas** armazenam informações adicionais, como o nome e o e-mail de quem criou a tag, a data e uma mensagem. Para criar uma tag anotada no commit atual, utilize a opção `-a`:
 
 ```bash
@@ -787,7 +789,7 @@ No editor, escreva a mensagem da tag em uma linha que não comece com #, por exe
 
 Depois:
 
-1. Salve o arquivo com Ctrl + S;
+1. Salve o arquivo com `Ctrl + S`;
 2. Feche a aba ou a janela aberta pelo Git.
 
 Após o fechamento do editor, a tag será criada.
@@ -809,6 +811,7 @@ git tag v1.0
 Uma **tag leve** não permite armazenar uma mensagem própria. Ao utilizar a opção `-m`, o Git cria uma tag anotada automaticamente.
 
 ### 7.2. Criando uma Tag em um Commit Anterior
+
 Por padrão, a tag é associada ao commit atual (`HEAD`). Para marcar um commit anterior, informe o hash do commit:
 
 ```bash
@@ -828,6 +831,7 @@ git log --oneline
 ```
 
 ### 7.3. Listando as Tags
+
 Para listar todas as tags existentes no repositório:
 
 ```bash
@@ -841,6 +845,7 @@ git tag -l "v1.*"
 ```
 
 ### 7.4. Exibindo as Informações de uma Tag
+
 O comando `git show` permite visualizar as informações armazenadas na tag e o commit para o qual ela aponta:
 
 ```bash
@@ -848,6 +853,7 @@ git show v1.0
 ```
 
 ### 7.5. Enviando Tags para o Repositório Remoto
+
 As tags criadas localmente não são enviadas automaticamente por um `git push` comum. Para enviar uma tag específica ao repositório remoto:
 
 ```bash
@@ -863,6 +869,7 @@ git push origin --tags
 > :warning: Antes de publicar uma tag, verifique se ela aponta para o commit correto. Tags publicadas costumam representar versões permanentes do projeto.
 
 ### 7.6. Excluindo uma Tag
+
 Para excluir uma tag apenas do repositório local:
 
 ```bash
@@ -875,15 +882,26 @@ Se a tag já tiver sido enviada ao repositório remoto, ela também deverá ser 
 git push origin --delete v1.0
 ```
 
-> **Em resumo:**  
-> `git tag -a` → cria uma tag anotada | `git tag` → lista as tags | `git show` → inspeciona uma tag | `git push origin` → publica uma tag
+> **Em resumo:**
+
+>
+
+> - `git tag -a` cria uma tag anotada;
+
+> - `git tag` lista as tags;
+
+> - `git show <tag>` inspeciona uma tag;
+
+> - `git push origin <tag>` publica uma tag específica.
 
 ## 8. Branches
+
 Um **branch** é uma ramificação do histórico do projeto. Ele permite desenvolver novas funcionalidades, corrigir erros ou realizar experimentos de forma isolada, sem alterar imediatamente o branch principal.
 
 Cada branch aponta para um commit específico. Quando um novo commit é realizado no branch atual, esse apontador avança para o novo commit.
 
 ### 8.1. Listando os Branches
+
 Para listar os branches existentes no repositório:
 
 ```bash
@@ -951,6 +969,7 @@ Ao alternar entre branches, o Git atualiza os arquivos do **Working Directory** 
 > :warning: Antes de mudar de branch, verifique o estado do repositório com `git status`. Alterações ainda não confirmadas podem impedir a troca de branch ou permanecer no **Working Directory** após a mudança.
 
 ### 8.4. Excluindo um Branch
+
 Antes de excluir um branch, é importante verificar se seus commits já foram incorporados ao branch em que você está trabalhando. Por exemplo, se as alterações do branch `testing` já foram incorporadas ao branch `main`, o branch `testing` pode ser excluído sem que essas alterações sejam perdidas.
 
 Primeiro, mude para outro branch, pois o Git não permite excluir o branch atualmente selecionado:
@@ -976,6 +995,7 @@ git branch -D testing
 > :warning: A opção `-D` força a exclusão do branch e pode dificultar a recuperação de commits que ainda não tenham sido incorporados a outro branch. Utilize-a apenas quando tiver certeza de que essas alterações não serão mais necessárias.
 
 ### 8.5. Visualizando a Organização dos Branches
+
 O comando abaixo mostra o histórico resumido e indica os branches e as tags associados aos commits:
 
 ```bash
@@ -1000,6 +1020,7 @@ Nesse comando:
 - `--all` inclui todos os branches na visualização.
 
 ## 9. Merge
+
 A mesclagem permite incorporar as alterações de um branch em outro.
 
 Por exemplo, para incorporar as alterações do branch `feature` ao branch `main`, primeiro mude para o branch que receberá as alterações:
@@ -1022,13 +1043,28 @@ Após verificar que a mesclagem foi concluída corretamente, o branch `feature` 
 git branch -d feature
 ```
 
-> **Em resumo:**  
-> `git branch` → lista os branches | `git branch <nome>` → cria um branch | `git checkout <nome>` → muda de branch | `git checkout -b <nome>` → cria e muda de branch | `git branch -d <nome>` → exclui um branch com segurança | `git merge <nome>` → incorpora outro branch ao branch atual
+> **Em resumo:**
+
+>
+
+> - `git branch` lista os branches;
+
+> - `git branch <nome>` cria um branch;
+
+> - `git switch <nome>` muda de branch;
+
+> - `git switch -c <nome>` cria e seleciona um branch;
+
+> - `git branch -d <nome>` exclui um branch já mesclado;
+
+> - `git merge <nome>` integra o branch indicado ao branch atual.
   
 ## X. Observações
+
 1. As pessoas costumam se surpreender quando descobrem que o Git não considera a adição de um diretório vazio como sendo uma alteração. Isso ocorre porque o Git controla apenas as alterações em *arquivos*, não em diretórios.
 
 ## Referências
+
 1. [Introduction to Git, GitHub, and Version Control](https://github.com/microsoft/workshop-library/tree/main/full/intro-git-github-version-control)
 2. [Entendendo GIT | (não é um tutorial!)](https://youtu.be/6Czd1Yetaac?si=Qs_UwvCp6nE0mVKo)
 3. [Introdução ao controle de versão com o Git](https://learn.microsoft.com/pt-br/training/paths/intro-to-vc-git/)
