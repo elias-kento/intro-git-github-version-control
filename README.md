@@ -747,7 +747,7 @@ Nem todos os arquivos de um projeto precisam ser armazenados no repositório. O 
 
 Cada linha do `.gitignore` representa um nome ou padrão a ser ignorado. Por exemplo:
 
-~~~gitignore
+```gitignore
 # Ignora todos os arquivos com extensão .log
 *.log
 
@@ -759,7 +759,7 @@ build/
 
 # Ignora arquivos chamados configuracao.json em qualquer diretório
 **/configuracao.json
-~~~
+```
 
 :warning: **Atenção:** o `.gitignore` não afeta arquivos que já estão sendo rastreados pelo Git.
 
