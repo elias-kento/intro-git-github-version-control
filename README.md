@@ -1010,7 +1010,7 @@ git log --oneline --decorate --graph --all
 
 ![git_log](https://github.com/user-attachments/assets/cb2753a0-d1a2-477b-92de-4478eb6a914a)
 
-![git_branch](https://github.com/user-attachments/assets/8e6f9422-3c64-4233-97bb-1aec6ada5cea)
+![git_branch](https://github.com/user-attachments/assets/f4ffbdf9-aeed-4d6d-80d5-cb5396cd23a7)
 
 Nesse comando:
 
