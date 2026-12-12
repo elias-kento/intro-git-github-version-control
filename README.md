@@ -884,15 +884,10 @@ git push origin --delete v1.0
 
 > **Em resumo:**
 
->
-
-> - `git tag -a` cria uma tag anotada;
-
-> - `git tag` lista as tags;
-
-> - `git show <tag>` inspeciona uma tag;
-
-> - `git push origin <tag>` publica uma tag específica.
+- `git tag -a` cria uma tag anotada;
+- `git tag` lista as tags;
+- `git show <tag>` inspeciona uma tag;
+- `git push origin <tag>` publica uma tag específica.
 
 ## 8. Branches
 
@@ -1045,19 +1040,12 @@ git branch -d feature
 
 > **Em resumo:**
 
->
-
-> - `git branch` lista os branches;
-
-> - `git branch <nome>` cria um branch;
-
-> - `git switch <nome>` muda de branch;
-
-> - `git switch -c <nome>` cria e seleciona um branch;
-
-> - `git branch -d <nome>` exclui um branch já mesclado;
-
-> - `git merge <nome>` integra o branch indicado ao branch atual.
+- `git branch` lista os branches;
+- `git branch <nome>` cria um branch;
+- `git switch <nome>` muda de branch;
+- `git switch -c <nome>` cria e seleciona um branch;
+- `git branch -d <nome>` exclui um branch já mesclado;
+- `git merge <nome>` integra o branch indicado ao branch atual.
   
 ## X. Observações
 
