@@ -165,7 +165,7 @@ git remote get-url origin
 
 No Git Bash para Windows, `start .` abre a pasta atual no Explorador de Arquivos.
 
-![Pasta atual aberta no Explorador de Arquivos pelo comando `start .`](https://github.com/user-attachments/assets/ddd88370-6b53-4b04-8f1b-f8be0db5fc25)
+![Pasta atual aberta no Explorador de Arquivos pelo comando `start .`](https://github.com/user-attachments/assets/aa4dc128-0abb-49f8-85c3-fc0b388fa4c0)
 
 ### 4.2. git status
 
