@@ -205,7 +205,7 @@ git log --stat
 
 - Comparação entre `git log` e `git log --oneline`:
 
-![Comparação entre as saídas de `git log` e `git log --oneline`](https://github.com/user-attachments/assets/b68b837d-28c6-4c7c-b4b8-608d39491aad)
+![Comparação entre as saídas de `git log` e `git log --oneline`](https://github.com/user-attachments/assets/6d1d5edf-8a09-410a-a21b-df4829c7bf68)
 
 - Exemplo de uso do comando `git log --stat`:
 
