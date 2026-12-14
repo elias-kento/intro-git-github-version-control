@@ -467,6 +467,7 @@ Sem uma opção de mensagem, o Git abre o editor configurado para que você escr
 
 ```bash
 git commit
+```
 
 ![unstage](https://github.com/user-attachments/assets/830ffba6-5ca0-41fe-bb7d-98575e543d96)
 
