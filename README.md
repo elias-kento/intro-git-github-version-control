@@ -497,6 +497,42 @@ Para informar uma mensagem diretamente no terminal, use `-m`:
 git commit -m "mensagem do commit"
 ```
 
+#### Assunto e corpo da mensagem de commit
+
+Uma mensagem de commit pode ter um assunto breve na primeira linha e, depois de uma linha em branco, um corpo com mais detalhes. Use o corpo para explicar o motivo da mudança, registrar contexto ou incluir uma referência útil, como o endereço de uma issue.
+
+Por exemplo, no editor:
+
+```text
+Corrige a validação do formulário
+
+Impede o envio quando os campos obrigatórios estão vazios.
+Relacionado a: https://exemplo.com/issue/123
+```
+
+Também é possível criar uma mensagem com assunto e corpo usando `-m` mais de uma vez. Cada opção acrescenta um parágrafo à mensagem:
+
+```bash
+git commit -m "Corrige a validação do formulário" \
+           -m "Impede o envio quando os campos obrigatórios estão vazios." \
+           -m "Relacionado a: https://exemplo.com/issue/123"
+```
+
+O comando `git log` exibe a mensagem completa, incluindo o corpo. Já `git log --oneline` resume cada commit em uma linha e mostra apenas o assunto, junto ao hash abreviado:
+
+```text
+# git log
+commit <hash>
+Corrige a validação do formulário
+
+Impede o envio quando os campos obrigatórios estão vazios.
+
+Relacionado a: https://exemplo.com/issue/123
+
+# git log --oneline
+<hash-abreviado> Corrige a validação do formulário
+```
+
 #### 4.6.1. git commit --amend --no-edit
 
 Este comando é usado para modificar o commit atual sem alterar sua mensagem. Isso é útil quando você deseja adicionar mais mudanças ao commit mais recente ou corrigir algo que você esqueceu de incluir.
