@@ -504,34 +504,25 @@ Uma mensagem de commit pode ter um assunto breve na primeira linha e, depois de 
 Por exemplo, no editor:
 
 ```text
-Corrige a validação do formulário
+Add header to blog
 
-Impede o envio quando os campos obrigatórios estão vazios.
-Relacionado a: https://exemplo.com/issue/123
+Alteração feita em 14/12/2026
+Tutorial do https://learn.udacity.com/
 ```
+
+![messages](https://github.com/user-attachments/assets/062367e4-9f76-4bb9-9554-85664e074551clear)
 
 Também é possível criar uma mensagem com assunto e corpo usando `-m` mais de uma vez. Cada opção acrescenta um parágrafo à mensagem:
 
 ```bash
-git commit -m "Corrige a validação do formulário" \
-           -m "Impede o envio quando os campos obrigatórios estão vazios." \
-           -m "Relacionado a: https://exemplo.com/issue/123"
+git commit -m "Add header to blog" \
+           -m "Alteração feita em 14/12/2026" \
+           -m "Tutorial do https://learn.udacity.com/"
 ```
 
 O comando `git log` exibe a mensagem completa, incluindo o corpo. Já `git log --oneline` resume cada commit em uma linha e mostra apenas o assunto, junto ao hash abreviado:
 
-```text
-# git log
-commit <hash>
-Corrige a validação do formulário
-
-Impede o envio quando os campos obrigatórios estão vazios.
-
-Relacionado a: https://exemplo.com/issue/123
-
-# git log --oneline
-<hash-abreviado> Corrige a validação do formulário
-```
+![messages02](https://github.com/user-attachments/assets/66655118-63b3-46f0-a051-4bd79bab2f5e)
 
 #### 4.6.1. git commit --amend --no-edit
 
