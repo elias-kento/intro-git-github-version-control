@@ -461,10 +461,39 @@ Nesse caso, o arquivo é removido da Staging Area, mas **permanece no Working Di
 
 ### 4.6. git commit
 
-Este comando confirma as mudanças que foram adicionadas ao índice com o `git add`, criando uma nova revisão no histórico do repositório.
+O comando `git commit` registra no histórico as alterações preparadas na *staging area*. Alterações que ainda não foram adicionadas com `git add` não entram nesse commit.
+
+Sem uma opção de mensagem, o Git abre o editor configurado para que você escreva a mensagem do commit:
 
 ```bash
-git commit -m "message"
+git commit
+
+![unstage](https://github.com/user-attachments/assets/830ffba6-5ca0-41fe-bb7d-98575e543d96)
+
+Se nenhum editor tiver sido configurado, em muitas instalações o Git abrirá o Vim. Se você voltar ao terminal enquanto o editor estiver aberto, ele parecerá estar travado. Na verdade, o comando `git commit` está aguardando o editor ser encerrado. Depois de escrever a mensagem e sair do editor, o terminal volta a aceitar comandos.
+
+##### Comandos básicos do Vim
+
+No Vim, pressione `i` para começar a editar o texto. Para executar os demais comandos desta lista, pressione `Esc` primeiro, retornando ao modo normal.
+
+- `i` — entra no modo de inserção para escrever ou editar texto.
+- `Esc` — sai do modo de inserção e retorna ao modo normal.
+- `:w` — salva o arquivo.
+- `:q` — fecha o Vim, se não houver alterações não salvas.
+- `:wq` — salva o arquivo e fecha o Vim.
+- `:q!` — fecha o Vim sem salvar as alterações.
+- `x` — apaga o caractere sob o cursor.
+- `dd` — apaga a linha atual.
+- `u` — desfaz a última alteração.
+- `Ctrl+r` — refaz uma alteração desfeita.
+- `/palavra` — procura `palavra` no texto; pressione `Enter` para iniciar a busca e `n` para avançar para o próximo resultado.
+
+Para escrever uma mensagem de commit no Vim, pressione `i`, digite a mensagem, pressione `Esc`, digite `:wq` e pressione `Enter`. O editor será encerrado, e o terminal retomará a execução do `git commit`.
+
+Para informar uma mensagem diretamente no terminal, use `-m`:
+
+```bash
+git commit -m "mensagem do commit"
 ```
 
 #### 4.6.1. git commit --amend --no-edit
