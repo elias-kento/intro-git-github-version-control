@@ -510,7 +510,7 @@ Alteração feita em 14/12/2026
 Tutorial do https://learn.udacity.com/
 ```
 
-![messages](https://github.com/user-attachments/assets/fa41da44-48a3-47bb-a089-a0cf66bf9066)
+![messages](https://github.com/user-attachments/assets/ecf84028-95c8-45ff-85a6-61804e69d33b)
 
 Também é possível criar uma mensagem com assunto e corpo usando `-m` mais de uma vez. Cada opção acrescenta um parágrafo à mensagem:
 
@@ -522,7 +522,7 @@ git commit -m "Add header to blog" \
 
 O comando `git log` exibe a mensagem completa, incluindo o corpo. Já `git log --oneline` resume cada commit em uma linha e mostra apenas o assunto, junto ao hash abreviado:
 
-![messages02](https://github.com/user-attachments/assets/f7f3ff2f-298f-47dd-b6c8-dab011e29b8a)
+![messages02](https://github.com/user-attachments/assets/2b38e8c4-54ba-43b9-9a47-f075c1a87e78)
 
 #### 4.6.1. git commit --amend --no-edit
 
