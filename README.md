@@ -473,7 +473,7 @@ git commit
 
 Se nenhum editor tiver sido configurado, em muitas instalações o Git abrirá o Vim. Se você voltar ao terminal enquanto o editor estiver aberto, ele parecerá estar travado. Na verdade, o comando `git commit` está aguardando o editor ser encerrado. Depois de escrever a mensagem e sair do editor, o terminal volta a aceitar comandos.
 
-##### Comandos básicos do Vim
+#### Comandos básicos do Vim
 
 No Vim, pressione `i` para começar a editar o texto. Para executar os demais comandos desta lista, pressione `Esc` primeiro, retornando ao modo normal.
 
@@ -510,7 +510,7 @@ Alteração feita em 14/12/2026
 Tutorial do https://learn.udacity.com/
 ```
 
-![messages](https://github.com/user-attachments/assets/062367e4-9f76-4bb9-9554-85664e074551clear)
+![messages](https://github.com/user-attachments/assets/062367e4-9f76-4bb9-9554-85664e074551)
 
 Também é possível criar uma mensagem com assunto e corpo usando `-m` mais de uma vez. Cada opção acrescenta um parágrafo à mensagem:
 
