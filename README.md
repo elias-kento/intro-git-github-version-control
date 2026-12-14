@@ -510,7 +510,7 @@ Alteração feita em 14/12/2026
 Tutorial do https://learn.udacity.com/
 ```
 
-![messages](https://github.com/user-attachments/assets/ecf84028-95c8-45ff-85a6-61804e69d33b)
+![messages](https://github.com/user-attachments/assets/5bec3b2b-dc3c-4d6b-8a67-c76e88eda333)
 
 Também é possível criar uma mensagem com assunto e corpo usando `-m` mais de uma vez. Cada opção acrescenta um parágrafo à mensagem:
 
