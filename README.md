@@ -560,7 +560,7 @@ O comando `git commit --amend` permite editar a mensagem do último commit. Ao e
 git commit --amend
 ```
 
-Após editar a mensagem, salve o arquivo e feche o editor. Se estiver usando o Vim, pressione `Esc`, digite `:wq` e pressione `Enter`.
+Após editar a mensagem, salve o arquivo e feche o editor.
 
 Também é possível alterar a mensagem diretamente pelo terminal usando `-m`.
 
