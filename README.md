@@ -552,6 +552,156 @@ git commit --amend --no-edit
 
 :link: [Udacity Git Commit Message Style Guide](https://udacity.github.io/git-styleguide/)
 
+#### 4.6.3. `git rebase -i`
+
+O comando `git rebase -i` (*interactive rebase*) permite reescrever o histórico de commits de um branch de forma interativa. É útil para editar mensagens de commits antigos e organizar o histórico antes de compartilhá-lo.
+
+Com a rebase interativa, é possível
+
+- Editar mensagens de commits antigos.
+- Alterar o conteúdo de commits.
+- Unir vários commits em um único commit.
+- Reordenar commits.
+- Remover commits do histórico.
+
+##### Exemplo 1 — Editar a mensagem de um commit antigo
+
+Considere o seguinte histórico, obtido com `git log --oneline`.
+
+```text
+c333333 Adiciona página de contato
+b222222 Corrige erro
+a111111 Adiciona página inicial
+9777777 Initial commit
+```
+
+Desejamos alterar a mensagem do commit `b222222`.
+
+**Passo 1 — Iniciar a rebase interativa**
+
+```bash
+git rebase -i b222222^
+```
+
+O caractere `^` indica o primeiro commit pai do commit informado. Em um histórico linear, a rebase incluirá o commit que desejamos editar e os commits posteriores.
+
+Também podemos selecionar os três commits mais recentes desse histórico com o comando abaixo.
+
+```bash
+git rebase -i HEAD~3
+```
+
+**Passo 2 — Selecionar a operação**
+
+O Git abrirá o editor com uma lista semelhante à seguinte.
+
+```text
+pick a111111 Adiciona página inicial
+pick b222222 Corrige erro
+pick c333333 Adiciona página de contato
+```
+
+Observe que os commits aparecem do mais antigo para o mais recente.
+
+Substitua `pick` por `reword` na linha do commit cuja mensagem deseja editar.
+
+```text
+pick a111111 Adiciona página inicial
+reword b222222 Corrige erro
+pick c333333 Adiciona página de contato
+```
+
+Salve o arquivo e feche o editor. No Vim, pressione `Esc`, digite `:wq` e pressione `Enter`.
+
+**Passo 3 — Editar a mensagem**
+
+O Git abrirá o editor novamente, agora com a mensagem do commit selecionado.
+
+Altere a mensagem para uma descrição mais clara.
+
+```text
+Corrige validação do formulário de contato
+```
+
+Salve o arquivo e feche o editor. O Git continuará a rebase automaticamente se não houver conflitos.
+
+**Passo 4 — Verificar o histórico**
+
+```bash
+git log --oneline
+```
+
+O resultado poderá ser semelhante ao seguinte.
+
+```text
+d444444 Adiciona página de contato
+e555555 Corrige validação do formulário de contato
+a111111 Adiciona página inicial
+9777777 Initial commit
+```
+
+Os identificadores do commit editado e dos commits posteriores mudam, pois cada commit registra o identificador de seu pai.
+
+##### Principais opções da rebase interativa
+
+| Opção | Abreviação | Descrição |
+|---|---|---|
+| `pick` | `p` | Mantém o commit na sequência. |
+| `reword` | `r` | Abre o editor para alterar a mensagem do commit. |
+| `edit` | `e` | Interrompe a rebase para permitir alterações no commit. |
+| `squash` | `s` | Une o commit ao anterior e permite editar a mensagem resultante. |
+| `fixup` | `f` | Une o commit ao anterior e, por padrão, descarta a mensagem do commit unido. |
+| `drop` | `d` | Remove o commit da sequência. |
+
+##### Exemplo 2 — Unir commits com `squash`
+
+Considere a seguinte lista de operações.
+
+```text
+pick a111111 Adiciona formulário
+squash b222222 Corrige ortografia
+squash c333333 Ajusta espaçamento
+```
+
+O Git combinará as alterações dos três commits em um único commit e abrirá o editor para que você defina a mensagem resultante.
+
+##### Comandos auxiliares
+
+| Comando | Descrição |
+|---|---|
+| `git rebase --continue` | Continua a rebase após uma interrupção que exige ação manual. |
+| `git rebase --abort` | Cancela a rebase em andamento e restaura o estado anterior ao seu início. |
+| `git rebase --edit-todo` | Abre a lista de operações pendentes para edição durante a rebase. |
+| `git rebase -i --root` | Inicia uma rebase interativa incluindo o primeiro commit do histórico. |
+
+##### Cuidados ao utilizar a rebase interativa
+
+> ⚠️ A rebase interativa reescreve o histórico. Evite editar commits que já foram publicados ou compartilhados com outros desenvolvedores, pois eles podem ter baixado o histórico anterior.
+
+Antes de iniciar a rebase, confira o estado do repositório.
+
+```bash
+git status
+```
+
+Se houver alterações locais pendentes, faça um commit ou guarde-as temporariamente com `git stash`.
+
+Em históricos com commits de merge, a rebase padrão pode alterar a estrutura das ramificações. A opção `--rebase-merges` permite recriar os merges.
+
+##### Diferença entre `git commit --amend` e `git rebase -i`
+
+| Objetivo | Comando |
+|---|---|
+| Editar a mensagem do último commit | `git commit --amend` |
+| Adicionar alterações ao último commit mantendo a mensagem | `git commit --amend --no-edit` |
+| Editar a mensagem de um commit antigo | `git rebase -i` com `reword` |
+| Alterar o conteúdo de um commit antigo | `git rebase -i` com `edit` |
+| Unir commits | `git rebase -i` com `squash` ou `fixup` |
+
+🔗 [Documentação oficial do git rebase](https://git-scm.com/docs/git-rebase)
+
+🔗 [Pro Git — Reescrevendo o histórico](https://git-scm.com/book/pt-br/v2/Ferramentas-do-Git-Reescrevendo-o-Hist%C3%B3rico)
+
 ### 4.7. git diff
 
 O comando `git diff` é utilizado para comparar alterações entre commits, branches, arquivos ou o estado atual do repositório com versões anteriores. Esse comando é essencial para revisar mudanças no código, identificar diferenças e colaborar de maneira eficiente com outros desenvolvedores.
