@@ -552,6 +552,36 @@ git commit --amend --no-edit
 
 :link: [Udacity Git Commit Message Style Guide](https://udacity.github.io/git-styleguide/)
 
+#### 4.6.2. `git commit --amend`
+
+O comando `git commit --amend` permite editar a mensagem do último commit. Ao executá-lo, o Git abre o editor configurado com a mensagem original, permitindo que você a modifique.
+
+```bash
+git commit --amend
+```
+
+Após editar a mensagem, salve o arquivo e feche o editor. Se estiver usando o Vim, pressione `Esc`, digite `:wq` e pressione `Enter`.
+
+Também é possível alterar a mensagem diretamente pelo terminal usando `-m`.
+
+```bash
+git commit --amend -m "Nova mensagem do commit"
+```
+
+> ⚠️ O comando `git commit --amend` também inclui as alterações que estiverem preparadas na *staging area*. Antes de executá-lo, use `git status` para verificar o estado dos arquivos.
+
+**Diferença entre os comandos**
+
+| Comando | Comportamento |
+|---|---|
+| `git commit --amend` | Abre o editor para modificar a mensagem. |
+| `git commit --amend --no-edit` | Mantém a mensagem original sem abrir o editor. |
+| `git commit --amend -m "Nova mensagem"` | Define uma nova mensagem diretamente no terminal. |
+
+> ⚠️ Alterar a mensagem de um commit gera um novo identificador (hash). Evite modificar commits que já foram publicados ou compartilhados com outros desenvolvedores.
+
+Para editar a mensagem de um commit mais antigo, utilize a rebase interativa (`git rebase -i`) com a opção `reword`.
+
 #### 4.6.3. `git rebase -i`
 
 O comando `git rebase -i` (*interactive rebase*) permite reescrever o histórico de commits de um branch de forma interativa. É útil para editar mensagens de commits antigos e organizar o histórico antes de compartilhá-lo.
