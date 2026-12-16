@@ -668,7 +668,7 @@ a111111 Adiciona página inicial
 9777777 Initial commit
 ```
 
-O commit editado e os commits posteriores recebem novos identificadores, pois cada commit registra o identificador de seu pai.
+**O commit editado e os commits posteriores recebem novos identificadores, pois cada commit registra o identificador de seu pai**.
 
 ##### Principais opções
 
