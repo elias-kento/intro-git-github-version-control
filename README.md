@@ -586,7 +586,7 @@ Para editar a mensagem de um commit mais antigo, utilize a rebase interativa (`g
 
 O comando `git rebase -i` (*interactive rebase*) permite editar, reorganizar, unir ou remover commits do histórico de um branch.
 
-##### Exemplo — Editar a mensagem de um commit antigo
+##### Exemplo: Editar a mensagem de um commit antigo
 
 Considere o seguinte histórico, obtido com `git log --oneline`.
 
