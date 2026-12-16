@@ -597,21 +597,35 @@ a111111 Adiciona página inicial
 9777777 Initial commit
 ```
 
+Neste histórico linear, `HEAD` aponta para o commit `c333333`.
+
+| Referência | Commit | Mensagem |
+|---|---|---|
+| `HEAD` | `c333333` | Adiciona página de contato |
+| `HEAD~1` | `b222222` | Corrige erro |
+| `HEAD~2` | `a111111` | Adiciona página inicial |
+| `HEAD~3` | `9777777` | Initial commit |
+
 Desejamos alterar a mensagem do commit `b222222`.
 
-**Passo 1 — Iniciar a rebase interativa**
+**Passo 1 - Iniciar a rebase interativa**
 
 ```bash
 git rebase -i b222222^
 ```
 
-O caractere `^` indica o primeiro pai do commit informado. A rebase incluirá os commits posteriores a esse pai, começando por `b222222`.
+O caractere `^` indica o primeiro pai do commit `b222222`, que, neste histórico, é `a111111`. Esse commit será a base da rebase, e o editor exibirá os commits posteriores a ele (`b222222` e `c333333`).
 
-Nesse histórico linear, também podemos usar `git rebase -i HEAD~2`.
+Como `HEAD` aponta para `c333333`, a referência `HEAD~2` também aponta para `a111111`. Portanto, os dois comandos abaixo são equivalentes neste histórico.
 
-**Passo 2 — Selecionar a operação**
+```bash
+git rebase -i b222222^
+git rebase -i HEAD~2
+```
 
-O Git abrirá o editor com a lista de commits, do mais antigo para o mais recente.
+**Passo 2 - Selecionar a operação**
+
+O Git abrirá o editor com a lista de commits, **do mais antigo para o mais recente**.
 
 ```text
 pick b222222 Corrige erro
@@ -627,7 +641,7 @@ pick c333333 Adiciona página de contato
 
 Salve o arquivo e feche o editor.
 
-**Passo 3 — Editar a mensagem**
+**Passo 3 - Editar a mensagem**
 
 O Git abrirá o editor novamente, desta vez com a mensagem do commit selecionado.
 
@@ -639,7 +653,7 @@ Corrige validação do formulário de contato
 
 Salve o arquivo e feche o editor. O Git concluirá a rebase automaticamente se não houver interrupções.
 
-**Passo 4 — Conferir o histórico**
+**Passo 4 - Conferir o histórico**
 
 ```bash
 git log --oneline
