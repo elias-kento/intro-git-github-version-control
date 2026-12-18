@@ -610,17 +610,6 @@ Neste histórico linear, `HEAD` aponta para o commit `c333333`.
 
 O caractere `^` indica o primeiro pai do commit informado. Já `~n` indica quantas gerações de pais devem ser percorridas, sempre seguindo o primeiro pai.
 
-Por exemplo, `b222222^` e `HEAD~2` apontam para o mesmo commit (`a111111`) neste histórico.
-
-Assim, os comandos abaixo são equivalentes.
-
-```bash
-git rebase -i b222222^
-git rebase -i HEAD~2
-```
-
-Ambos incluem os commits `b222222` e `c333333` na lista de edição.
-
 Desejamos alterar a mensagem do commit `b222222`.
 
 **Passo 1 - Iniciar a rebase interativa**
