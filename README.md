@@ -580,6 +580,8 @@ git commit --amend -m "Nova mensagem do commit"
 
 > ⚠️ Alterar a mensagem de um commit gera um novo identificador (hash). Evite modificar commits que já foram publicados ou compartilhados com outros desenvolvedores.
 
+![Novo hash](https://github.com/user-attachments/assets/59e3ac74-bdbf-42d9-975b-8919beb1ac7e)
+
 Para editar a mensagem de um commit mais antigo, utilize a rebase interativa (`git rebase -i`) com a opção `reword`.
 
 #### 4.6.3. `git rebase -i`
