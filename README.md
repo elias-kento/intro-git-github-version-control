@@ -657,6 +657,8 @@ Corrige validação do formulário de contato
 
 Salve o arquivo e feche o editor. O Git concluirá a rebase automaticamente se não houver interrupções.
 
+Você pode usar `reword` em quantos commits quiser na lista. Cada commit marcado receberá uma solicitação para editar sua mensagem.
+
 **Passo 4 - Conferir o histórico**
 
 ```bash
