@@ -629,7 +629,7 @@ Desejamos alterar a mensagem do commit `b222222`.
 git rebase -i b222222^
 ```
 
-O caractere `^` indica o primeiro pai do commit `b222222`, que, neste histórico, é `a111111`. Esse commit será a base da rebase, e o editor exibirá os commits posteriores a ele (`b222222` e `c333333`).
+O caractere `^` indica o primeiro pai do commit `b222222`, que, neste histórico, é `a111111`. Esse commit será a base da rebase, e **o editor exibirá os commits posteriores a ele** (`b222222` e `c333333`).
 
 Como `HEAD` aponta para `c333333`, a referência `HEAD~2` também aponta para `a111111`. Portanto, os dois comandos abaixo são equivalentes neste histórico.
 
