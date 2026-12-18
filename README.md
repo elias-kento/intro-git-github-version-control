@@ -601,19 +601,25 @@ a111111 Adiciona página inicial
 
 Neste histórico linear, `HEAD` aponta para o commit `c333333`.
 
-| Referência | Commit | Mensagem |
-|---|---|---|
-| `HEAD` | `c333333` | Adiciona página de contato |
-| `HEAD~1` | `b222222` | Corrige erro |
-| `HEAD~2` | `a111111` | Adiciona página inicial |
-| `HEAD~3` | `9777777` | Initial commit |
-
 | Referência relativa | Referência por hash | Commit | Mensagem |
 |---|---|---|---|
 | `HEAD` | `c333333` | `c333333` | Adiciona página de contato |
 | `HEAD~1` | `c333333^` | `b222222` | Corrige erro |
 | `HEAD~2` | `b222222^` | `a111111` | Adiciona página inicial |
 | `HEAD~3` | `a111111^` | `9777777` | Initial commit |
+
+O caractere `^` indica o primeiro pai do commit informado. Já `~n` indica quantas gerações de pais devem ser percorridas, sempre seguindo o primeiro pai.
+
+Por exemplo, `b222222^` e `HEAD~2` apontam para o mesmo commit (`a111111`) neste histórico.
+
+Assim, os comandos abaixo são equivalentes.
+
+```bash
+git rebase -i b222222^
+git rebase -i HEAD~2
+```
+
+Ambos incluem os commits `b222222` e `c333333` na lista de edição.
 
 Desejamos alterar a mensagem do commit `b222222`.
 
