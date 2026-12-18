@@ -608,6 +608,13 @@ Neste histórico linear, `HEAD` aponta para o commit `c333333`.
 | `HEAD~2` | `a111111` | Adiciona página inicial |
 | `HEAD~3` | `9777777` | Initial commit |
 
+| Referência relativa | Referência por hash | Commit | Mensagem |
+|---|---|---|---|
+| `HEAD` | `c333333` | `c333333` | Adiciona página de contato |
+| `HEAD~1` | `c333333^` | `b222222` | Corrige erro |
+| `HEAD~2` | `b222222^` | `a111111` | Adiciona página inicial |
+| `HEAD~3` | `a111111^` | `9777777` | Initial commit |
+
 Desejamos alterar a mensagem do commit `b222222`.
 
 **Passo 1 - Iniciar a rebase interativa**
